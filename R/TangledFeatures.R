@@ -352,7 +352,7 @@ TangledFeatures <- function(Data, Y_var, Focus_variables = list(), corr_cutoff =
       message("Running RF ", i, " of ", nrow(result))
       Data_temp <- cbind(Data_nocor, Data[, unlist(result[i,]), with = FALSE])
 
-      Rf <- ranger::ranger(as.formula(paste(Y_var, '~ .')), data = Data_temp, mtry = max(1, floor(ncol(Data_temp)/3)), importance = 'permutation')
+      Rf <- ranger::ranger(as.formula(paste(Y_var, '~ .')), data = Data_temp, mtry = max(1, floor(ncol(Data_temp))/3), importance = 'permutation')
       Rf_2 <- data.frame(Rf$variable.importance)
       RF_list[[i]] <- Rf_2
     }
