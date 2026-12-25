@@ -1,6 +1,9 @@
 # The main TangledFeatures function
 
-The main TangledFeatures function
+Groups highly correlated features, keeps the most important feature of
+each group, and returns the features that cover most of the Random
+Forest importance. Categorical features are kept whole, they are not
+turned into dummy columns.
 
 ## Usage
 
@@ -14,8 +17,9 @@ TangledFeatures(
   plot = FALSE,
   fast_calculation = FALSE,
   cor1 = "pearson",
-  cor2 = "polychoric",
-  cor3 = "spearman"
+  cor2 = "eta",
+  cor3 = "cramersV",
+  cor_ordered = "spearman"
 )
 ```
 
@@ -36,7 +40,7 @@ TangledFeatures(
 
 - corr_cutoff:
 
-  The correlation cutoff variable. Defaults to 0.8
+  The correlation cutoff variable. Defaults to 0.85
 
 - RF_coverage:
 
@@ -58,13 +62,18 @@ TangledFeatures(
 
 - cor2:
 
-  The correlation metric between one categorical feature and one
-  continuous feature. Defaults to bi serial correlation correlation
+  The correlation metric between one unordered categorical feature and
+  one continuous feature. Defaults to eta, the correlation ratio
 
 - cor3:
 
-  The correlation metric between two categorical features. Defaults to
-  Cramer's V.
+  The correlation metric between two categorical features, at least one
+  of them unordered. Defaults to cramersV
+
+- cor_ordered:
+
+  The correlation metric between an ordered feature and another ordered
+  or continuous feature. Defaults to spearman
 
 ## Value
 

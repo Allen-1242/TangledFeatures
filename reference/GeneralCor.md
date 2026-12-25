@@ -1,11 +1,21 @@
 # Generalized Correlation function
 
-Generalized Correlation function
+Picks a correlation metric for each pair of features based on their
+types. Characters are treated as unordered factors. Cramer's V and eta
+measure strength only, so they are never negative. Both are bias
+corrected, so that features with many categories do not look related by
+chance.
 
 ## Usage
 
 ``` r
-GeneralCor(df, cor1 = "pearson", cor2 = "polychoric", cor3 = "spearman")
+GeneralCor(
+  df,
+  cor1 = "pearson",
+  cor2 = "eta",
+  cor3 = "cramersV",
+  cor_ordered = "spearman"
+)
 ```
 
 ## Arguments
@@ -21,13 +31,18 @@ GeneralCor(df, cor1 = "pearson", cor2 = "polychoric", cor3 = "spearman")
 
 - cor2:
 
-  The correlation metric between one categorical feature and one cont
-  feature. Defaults to biserial
+  The correlation metric between one unordered categorical feature and
+  one continuous feature. Defaults to eta, the correlation ratio
 
 - cor3:
 
-  The correlation metric between two categorical features. Defaults to
-  Cramers-V
+  The correlation metric between two categorical features, at least one
+  of them unordered. Defaults to cramersV
+
+- cor_ordered:
+
+  The correlation metric between an ordered feature and another ordered
+  or continuous feature. Defaults to spearman
 
 ## Value
 

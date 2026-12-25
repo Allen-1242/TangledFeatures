@@ -36,6 +36,9 @@ library("TangledFeatures")
 
 ## Usage
 
+This example uses the options in the development version on GitHub. The
+CRAN version does not have `cor_ordered` and uses different defaults.
+
 ``` r
 
 Result = TangledFeatures(Data, Y_var, Focus_variables = list(), corr_cutoff = 0.85, RF_coverage = 0.95, plot = FALSE, fast_calculation = FALSE, cor1 = 'pearson', cor2 = 'eta', cor3 = 'cramersV', cor_ordered = 'spearman')

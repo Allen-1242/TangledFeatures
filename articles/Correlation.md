@@ -19,18 +19,18 @@ as well as the interconnected network graph
 
 ## Correlation types
 
-- Numeric-to-Numeric Correlation: Set by the cor1 metric. Currently it
-  defaults to Pearson correlation
-- Numeric-to-Factor(Unordered): Set by the cor2 metric. Currently it
-  defaults to PointBiserial correlation
-- Numeric-to-Factor(Ordered): Set by the cor3 metric. Currently it
-  defaults to Kendall correlation
-- Factor(Unordered)-to-Factor(Ordered) Set by the cor3 metric. Currently
-  it defaults to a chi Squared test
-- Factor(Unordered)-to-Factor(Unordered) Set by the cor3 metric.
-  Currently it defaults to Cramer’s V  
-- Factor(Ordered)-to-Factor(Ordered) Set by the cor3 metric. Currently
-  it defaults to Polychoric correlation
+- Numeric-to-Numeric: Set by the `cor1` metric. It defaults to Pearson
+  correlation
+- Numeric-to-Factor(Unordered): Set by the `cor2` metric. It defaults to
+  eta, the correlation ratio
+- Factor(Unordered)-to-Factor(Unordered): Set by the `cor3` metric. It
+  defaults to Cramer’s V
+- Factor(Unordered)-to-Factor(Ordered): Set by the `cor3` metric. It
+  defaults to Cramer’s V
+- Numeric-to-Factor(Ordered): Set by the `cor_ordered` metric. It
+  defaults to Spearman correlation
+- Factor(Ordered)-to-Factor(Ordered): Set by the `cor_ordered` metric.
+  It defaults to Spearman correlation
 
 ## Correlation Visualization
 
@@ -40,7 +40,7 @@ We can generate the heat map from the final TangledFeatures object
 
 ``` r
 
-plot_obj <- TangledFeatures(Data)$Correlation_heatmap
+plot_obj <- TangledFeatures(Data, Y_var, plot = TRUE)$Correlation_heatmap
 plot(plot_obj)
 ```
 
@@ -48,6 +48,6 @@ We can generate the interconnected graph as well
 
 ``` r
 
-plot_obj <- TangledFeatures(Data)$Graph_plot
+plot_obj <- TangledFeatures(Data, Y_var, plot = TRUE)$Graph_plot
 plot(plot_obj)
 ```

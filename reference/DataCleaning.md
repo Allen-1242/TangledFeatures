@@ -1,11 +1,14 @@
 # Automatic Data Cleaning
 
-Automatic Data Cleaning
+Cleans the column names and replaces missing values with 0. With
+\`dummies = TRUE\`, ordered factors are encoded as numbers and unordered
+factors are expanded into dummy columns. The dependent variable is never
+expanded, so it can be used for classification.
 
 ## Usage
 
 ``` r
-DataCleaning(Data, Y_var)
+DataCleaning(Data, Y_var, dummies = TRUE)
 ```
 
 ## Arguments
@@ -16,16 +19,22 @@ DataCleaning(Data, Y_var)
 
 - Y_var:
 
-  The X variable
+  The dependent variable
+
+- dummies:
+
+  Whether to turn factors into numeric columns. If FALSE, factors and
+  ordered factors are kept as they are. Defaults to TRUE
 
 ## Value
 
-The cleaned data.
+A list with the cleaned data (\`Cleaned_Data\`) and the cleaned name of
+the dependent variable (\`New_Dependent\`).
 
 ## Examples
 
 ``` r
-DataCleaning(Data = TangledFeatures::Housing_Prices_dataset,  Y_var = 'SalePrice')
+DataCleaning(Data = TangledFeatures::Housing_Prices_dataset, Y_var = 'SalePrice')
 #> $Cleaned_Data
 #>          id ms_sub_class lot_frontage lot_area overall_qual overall_cond
 #>       <num>        <num>        <num>    <num>        <num>        <num>

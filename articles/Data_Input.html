@@ -81,12 +81,19 @@ preparation for correlation analysis.</p>
 </h2>
 <ul>
 <li>Calls the clean_names function from janitor</li>
-<li>Drops rows that contain NA values</li>
+<li>Replaces missing values with 0</li>
 <li>Coerce all character columns to factors</li>
-<li>Set factor order if it is a ordinal variable</li>
-<li>Set and create dummy columns for unordered factor variables</li>
+<li>Converts ordered factors to numbers, following their level
+order</li>
+<li>Creates dummy columns for unordered factor variables, except the
+dependent variable</li>
 <li>Coerce all numeric columns to numeric data types</li>
 </ul>
+<p>These are the defaults of <code><a href="../reference/DataCleaning.html">DataCleaning()</a></code>. The main
+<code><a href="../reference/TangledFeatures.html">TangledFeatures()</a></code> function calls it with
+<code>dummies = FALSE</code>, which keeps categorical features whole:
+factors are not split into dummy columns, and ordered factors keep their
+order. An ordered dependent variable is always converted to numbers.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
