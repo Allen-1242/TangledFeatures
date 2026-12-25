@@ -68,8 +68,8 @@ As we can see post cleaning, we have created many new columns.
 We are able to identify the variable class for each variable and assign it's appropriate correlation relationship with other variables. Read more in the Correlation section.
 
 Let's call the main package function.
-```{r Function call}
-Results <- TangledFeatures::TangledFeatures(Data = TangledFeatures::Housing_Prices_dataset[,-1], Y_var = 'SalePrice', Focus_variables = list(), corr_cutoff = 0.85, RF_coverage = 0.95,  plot = TRUE, fast_calculation = FALSE, cor1 = 'pearson', cor2 = 'polychoric', cor3 = 'spearman')
+```{r Function call, message = FALSE}
+Results <- TangledFeatures::TangledFeatures(Data = TangledFeatures::Housing_Prices_dataset[,-1], Y_var = 'SalePrice', Focus_variables = list(), corr_cutoff = 0.85, RF_coverage = 0.95,  plot = TRUE, fast_calculation = FALSE)
 ```
 
 The function returns visualizations and metrics about the correlation as well as other interesting outputs. 
@@ -125,8 +125,11 @@ TangledFeatures_variables <- Results$Final_Variables
 Let us input the given features into a linear model and observe the behavior
 
 ```{r TangledFeatures LM}
+# TangledFeatures keeps categorical features whole, so this model uses the data without dummy columns
+Data_whole <- TangledFeatures::DataCleaning(Data = data, Y_var = 'SalePrice', dummies = FALSE)
+
 formula_TangledFeatures <- as.formula(paste(paste("sale_price", '~'), paste(TangledFeatures_variables, collapse = "+")))
-lm_TangledFeatures <- lm(formula_TangledFeatures, data = Data$Cleaned_Data)
+lm_TangledFeatures <- lm(formula_TangledFeatures, data = Data_whole$Cleaned_Data)
 
 summary(lm_TangledFeatures)
 ```
@@ -155,7 +158,8 @@ Let's run a linear model with the variables we get from lasso
 lasso_coef <- as.data.frame(as.matrix(lasso_coef))
 lasso_coef$Var_names <- rownames(lasso_coef) 
 
-lasso_variables <- lasso_coef[which(lasso_coef$s1 > 0),]$Var_names
+# Column 1 holds the coefficients. Its name depends on the glmnet version
+lasso_variables <- lasso_coef[which(lasso_coef[, 1] > 0),]$Var_names
 
 formula_lasso <- as.formula(paste(paste("sale_price", '~'), paste(lasso_variables[-1], collapse = "+")))
 lm_lasso <- lm(formula_lasso, data = Data$Cleaned_Data)
@@ -194,8 +198,11 @@ Although a little better than lasso, we still have many variables that are insig
 If we take a look at the coefficient behavior across three models for a few variables, we can see that it is largely the same with one major exception.
 
 ```{r Plotting and Comparing Coefficents}
+# Only variables that are in all three models can be compared
+shared_variables <- Reduce(intersect, lapply(list(lm_TangledFeatures, lm_rfe, lm_lasso), function(model) names(coef(model))))
+
 jtools::plot_summs(lm_TangledFeatures, lm_rfe, lm_lasso , coefs = 
-                   names(lm_TangledFeatures$coef)[! names(lm_TangledFeatures$coef) %in% c(("(Intercept)"),                        "overall_qual", "bsmt_qual_ex")],
+                   setdiff(shared_variables, c("(Intercept)", "overall_qual")),
                    model.names = c("TangledFeatures", "Random Forest RFE", "Lasso"))
 ```
 
@@ -204,6 +211,4 @@ We can see the coefficients as well as the confidence intervals for each linear 
 Both Lasso and Random Forest make the garage_area variable negative, as it is highly correlated with other variables. TangledFeatures takes the variable interrelationships into account and generates the correct variable effect. The confidence interval for the model from TangledFeatures is tighter as well. 
 
 # Conclusion
-We have seem the effects variables from TangledFeatures has on the outcome compared to a few other simple feature techniques. There are many ways to pick features for a linear/logistic model. As of right now, TangledFeatures is the best alternative to traditional dimensionality reduction techniques. 
-
-
+We have seem the effects variables from TangledFeatures has on the outcome compared to a few other simple feature techniques. There are many ways to pick features for a linear/logistic model. As of right now, TangledFeatures is the best alternative to traditional dimensionality reduction techniques.
