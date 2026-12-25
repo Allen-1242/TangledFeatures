@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">TangledFeatures</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,15 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.0" id="tangledfeatures-020">TangledFeatures 0.2.0<a class="anchor" aria-label="anchor" href="#tangledfeatures-020"></a></h2>
+<ul><li>
+<code><a href="../reference/TangledFeatures.html">TangledFeatures()</a></code> no longer uses the dependent variable as a predictor, so it can no longer appear in <code>Final_Variables</code>.</li>
+<li>The default <code>corr_cutoff</code> is now 0.85 instead of 0.7.</li>
+<li>Categorical features are kept whole in <code><a href="../reference/TangledFeatures.html">TangledFeatures()</a></code> instead of being turned into dummy columns. <code><a href="../reference/DataCleaning.html">DataCleaning()</a></code> gains a <code>dummies</code> argument.</li>
+<li>
+<code><a href="../reference/GeneralCor.html">GeneralCor()</a></code> now defaults to the correlation ratio (<code>eta</code>) between categorical and continuous features and to Cramer’s V (<code>cramersV</code>) between categorical features. The new <code>cor_ordered</code> argument sets the metric for ordered features.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="tangledfeatures-011">TangledFeatures 0.1.1<a class="anchor" aria-label="anchor" href="#tangledfeatures-011"></a></h2><p class="text-muted">CRAN release: 2023-02-14</p>
 <ul><li>Minor spelling changes</li>
