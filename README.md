@@ -2,6 +2,8 @@
  
 <!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/TangledFeatures)](https://CRAN.R-project.org/package=TangledFeatures)
+[![GitHub version](https://img.shields.io/github/r-package/v/Allen-1242/TangledFeatures?label=GitHub)](https://github.com/Allen-1242/TangledFeatures)
+[![Total CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/TangledFeatures)](https://CRAN.R-project.org/package=TangledFeatures)
 <!-- badges: end -->
 
 Note: This website will be updated in the coming days. Please drop me an email at allensunny1242@gmail.com if there are any issues.
