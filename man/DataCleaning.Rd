@@ -4,19 +4,27 @@
 \alias{DataCleaning}
 \title{Automatic Data Cleaning}
 \usage{
-DataCleaning(Data, Y_var)
+DataCleaning(Data, Y_var, dummies = TRUE)
 }
 \arguments{
 \item{Data}{The imported Data Frame}
 
-\item{Y_var}{The X variable}
+\item{Y_var}{The dependent variable}
+
+\item{dummies}{Whether to turn factors into numeric columns. If FALSE, factors
+and ordered factors are kept as they are. Defaults to TRUE}
 }
 \value{
-The cleaned data.
+A list with the cleaned data (`Cleaned_Data`) and the cleaned name of
+  the dependent variable (`New_Dependent`).
 }
 \description{
-Automatic Data Cleaning
+Cleans the column names and replaces missing values with 0. With
+`dummies = TRUE`, ordered factors are encoded as numbers and unordered factors
+are expanded into dummy columns. The dependent variable is never expanded, so
+it can be used for classification.
 }
 \examples{
-DataCleaning(Data = TangledFeatures::Housing_Prices_dataset,  Y_var = 'SalePrice')
+DataCleaning(Data = TangledFeatures::Housing_Prices_dataset, Y_var = 'SalePrice')
+
 }

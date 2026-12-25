@@ -13,8 +13,9 @@ TangledFeatures(
   plot = FALSE,
   fast_calculation = FALSE,
   cor1 = "pearson",
-  cor2 = "polychoric",
-  cor3 = "spearman"
+  cor2 = "eta",
+  cor3 = "cramersV",
+  cor_ordered = "spearman"
 )
 }
 \arguments{
@@ -24,7 +25,7 @@ TangledFeatures(
 
 \item{Focus_variables}{The list of variables that you wish to give a certain bias to in the correlation matrix}
 
-\item{corr_cutoff}{The correlation cutoff variable. Defaults to 0.8}
+\item{corr_cutoff}{The correlation cutoff variable. Defaults to 0.85}
 
 \item{RF_coverage}{The Random Forest coverage of explainable. Defaults to 95 percent}
 
@@ -34,16 +35,22 @@ TangledFeatures(
 
 \item{cor1}{The correlation metric between two continuous features. Defaults to pearson correlation}
 
-\item{cor2}{The correlation metric between one categorical feature and one continuous feature. Defaults to bi serial correlation correlation}
+\item{cor2}{The correlation metric between one unordered categorical feature and one continuous feature. Defaults to eta, the correlation ratio}
 
-\item{cor3}{The correlation metric between two categorical features. Defaults to Cramer's V.}
+\item{cor3}{The correlation metric between two categorical features, at least one of them unordered. Defaults to cramersV}
+
+\item{cor_ordered}{The correlation metric between an ordered feature and another ordered or continuous feature. Defaults to spearman}
 }
 \value{
 Returns a list of variables that are ready for future modelling, along with other metrics
 }
 \description{
-The main TangledFeatures function
+Groups highly correlated features, keeps the most important feature of each
+group, and returns the features that cover most of the Random Forest
+importance. Categorical features are kept whole, they are not turned into
+dummy columns.
 }
 \examples{
 TangledFeatures(Data = TangledFeatures::Advertisement, Y_var = 'Sales')
+
 }

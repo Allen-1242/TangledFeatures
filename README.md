@@ -2,6 +2,8 @@
  
 <!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/TangledFeatures)](https://CRAN.R-project.org/package=TangledFeatures)
+[![GitHub version](https://img.shields.io/github/r-package/v/Allen-1242/TangledFeatures?label=GitHub)](https://github.com/Allen-1242/TangledFeatures)
+[![Total CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/TangledFeatures)](https://CRAN.R-project.org/package=TangledFeatures)
 <!-- badges: end -->
 
 Note: This website will be updated in the coming days. Please drop me an email at allensunny1242@gmail.com if there are any issues.
@@ -30,6 +32,9 @@ library("TangledFeatures")
 ```
 
 ## Usage
+
+This example uses the options in the development version on GitHub. The CRAN version does not have `cor_ordered` and uses different defaults.
+
 ``` r
 Result = TangledFeatures(Data, Y_var, Focus_variables = list(), corr_cutoff = 0.85, RF_coverage = 0.95, plot = FALSE, fast_calculation = FALSE, cor1 = 'pearson', cor2 = 'eta', cor3 = 'cramersV', cor_ordered = 'spearman')
 ``` 
