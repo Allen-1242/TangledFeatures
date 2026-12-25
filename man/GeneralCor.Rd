@@ -4,23 +4,35 @@
 \alias{GeneralCor}
 \title{Generalized Correlation function}
 \usage{
-GeneralCor(df, cor1 = "pearson", cor2 = "polychoric", cor3 = "spearman")
+GeneralCor(
+  df,
+  cor1 = "pearson",
+  cor2 = "eta",
+  cor3 = "cramersV",
+  cor_ordered = "spearman"
+)
 }
 \arguments{
 \item{df}{The imported Data Frame}
 
 \item{cor1}{The correlation metric between two continuous features. Defaults to pearson}
 
-\item{cor2}{The correlation metric between one categorical feature and one cont feature. Defaults to biserial}
+\item{cor2}{The correlation metric between one unordered categorical feature and one continuous feature. Defaults to eta, the correlation ratio}
 
-\item{cor3}{The correlation metric between two categorical features. Defaults to Cramers-V}
+\item{cor3}{The correlation metric between two categorical features, at least one of them unordered. Defaults to cramersV}
+
+\item{cor_ordered}{The correlation metric between an ordered feature and another ordered or continuous feature. Defaults to spearman}
 }
 \value{
 Returns a correlation matrix containing the correlation values between the features
 }
 \description{
-Generalized Correlation function
+Picks a correlation metric for each pair of features based on their types.
+Characters are treated as unordered factors. Cramer's V and eta measure
+strength only, so they are never negative. Both are bias corrected, so that
+features with many categories do not look related by chance.
 }
 \examples{
 GeneralCor(df = TangledFeatures::Advertisement)
+
 }
