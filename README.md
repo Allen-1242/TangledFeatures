@@ -23,7 +23,7 @@ You can install the development version of TangledFeatures like so:
 | Type        | Source     | Command                                                                       |
 |-------------|------------|-------------------------------------------------------------------------------|
 | Release     | CRAN       | `install.packages("TangledFeatures")`                                             |
-| Development | Github     | `install_github("TangledFeatures/TangledFeatures")` |
+| Development | Github     | `remotes::install_github("Allen-1242/TangledFeatures")` |
 
 Once you have downloaded the package, you can then load it using:
 
@@ -33,7 +33,7 @@ library("TangledFeatures")
 
 ## Usage
 ``` r
-Result = TangledFeatures(Data, Y_var, Focus_variables = list(), corr_cutoff = 0.7, RF_coverage = 0.95, num_features = 5,  plot = FALSE, fast_calculation = FALSE, cor1 = 'pearson', cor2 = 'PointBiserial', cor3 = 'cramersV')
+Result = TangledFeatures(Data, Y_var, Focus_variables = list(), corr_cutoff = 0.85, RF_coverage = 0.95, plot = FALSE, fast_calculation = FALSE, cor1 = 'pearson', cor2 = 'eta', cor3 = 'cramersV', cor_ordered = 'spearman')
 ``` 
 
 ## Documentation
@@ -44,9 +44,9 @@ This is a basic example which shows you how to solve a common problem:
 library(TangledFeatures)
 ## basic example code
 
-Result = TangledFeatures(Data, Y_var, Focus_variables = list(), corr_cutoff = 0.7, RF_coverage = 0.95, num_features = 5,  plot = FALSE, fast_calculation = FALSE, cor1 = 'pearson', cor2 = 'PointBiserial', cor3 = 'cramersV')
+Result = TangledFeatures(Data, Y_var, Focus_variables = list(), corr_cutoff = 0.85, RF_coverage = 0.95, plot = FALSE, fast_calculation = FALSE, cor1 = 'pearson', cor2 = 'eta', cor3 = 'cramersV', cor_ordered = 'spearman')
 
-Variables <- Result$Groups 
+Variables <- Result$Final_Variables 
 ```
 
   
